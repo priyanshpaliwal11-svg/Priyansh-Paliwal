@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Purbasha | 10.02</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --pink-soft: #ffcad4;
+            --pink-deep: #f7aef8;
+            --text-dark: #4a4e69;
+            --glass: rgba(255, 255, 255, 0.85);
+            --gold: #d4af37;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .floating-elements { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column; gap: 15px; z-index: 100;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--pink-deep); cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--pink-deep); transform: scale(1.3); }
+
+        .page {
+            position: absolute; width: 100%; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; visibility: hidden; opacity: 0; z-index: 1;
+        }
+        .page.active { visibility: visible; opacity: 1; z-index: 2; }
+
+        .card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            padding: 2rem; border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 450px; width: 100%; text-align: center;
+            border: 1px solid rgba(255,255,255,0.4); position: relative;
+        }
+
+        .photo-frame {
+            width: 100%; height: 380px; background: #fff;
+            border-radius: 15px; margin-bottom: 1.5rem;
+            overflow: hidden; border: 8px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #b07d62; }
+        h2 { font-family: 'Dancing Script', cursive; font-size: 2.4rem; color: #ff758c; margin: 10px 0; }
+        p { line-height: 1.5; font-size: 0.95rem; color: #6d6875; }
+
+        .btn {
+            margin-top: 1.2rem; padding: 12px 25px;
+            border: none; border-radius: 25px;
+            background: #ff758c; color: white;
+            font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn:hover { background: #ff4d6d; transform: translateY(-2px); }
+
+        .gift-container { cursor: pointer; position: relative; width: 150px; height: 150px; margin: 0 auto; }
+        .gift-box { width: 100px; height: 100px; background: var(--gold); position: absolute; bottom: 0; left: 25px; border-radius: 8px; }
+        .gift-lid { width: 110px; height: 30px; background: #b8860b; position: absolute; top: 20px; left: 20px; z-index: 2; border-radius: 4px; }
+
+        .letter {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            width: 90%; max-width: 500px; background: #fff9f0;
+            padding: 40px; border-radius: 5px; box-shadow: 0 0 100px rgba(0,0,0,0.3);
+            z-index: 1000; font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem; color: #5d4037; line-height: 1.8; border: 1px solid #e0d5c1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="hearts"></div>
+
+    <div class="nav-dots" id="navDots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="page active" id="p0">
+        <div class="card">
+            <h1>Hey Purbasha</h1>
+            <div class="photo-frame"><img src="https://r.jina.ai/i/9e2c4a9388e448378546b7a54df7b4da"></div>
+            <p>I built this little corner of the internet just for you...</p>
+            <button class="btn" onclick="goToPage(1)">Let's Go</button>
+        </div>
+    </div>
+
+    <div class="page" id="p1">
+        <div class="card">
+            <h2>The Way We Are</h2>
+            <div class="photo-frame"><img src="https://r.jina.ai/i/0f8c3d2e1b4a4c5d8e9f0a1b2c3d4e5f"></div>
+            <p>I love every version of us, but this one is a classic.</p>
+            <button class="btn" onclick="goToPage(2)">Next</button>
+        </div>
+    </div>
+
+    <div class="page" id="p2">
+        <div class="card">
+            <h2>Moments Together</h2>
+            <div class="photo-frame"><img src="https://r.jina.ai/i/1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p"></div>
+            <p>Simple moments become the best memories with you.</p>
+            <button class="btn" onclick="goToPage(3)">Continue</button>
+        </div>
+    </div>
+
+    <div class="page" id="p3">
+        <div class="card">
+            <h2>Always You</h2>
+            <div class="photo-frame"><img src="https://r.jina.ai/i/7f8e9d0c1b2a3a4b5c6d7e8f9a0b1c2d"></div>
+            <p>Your happiness is the only thing that matters to me.</p>
+            <button class="btn" onclick="goToPage(4)">Almost there...</button>
+        </div>
+    </div>
+
+    <div class="page" id="p4">
+        <div class="card">
+            <h1>Happy Birthday!</h1>
+            <h2>10th February</h2>
+            <div class="photo-frame"><img src="https://r.jina.ai/i/2d3c4b5a6e7f8g9h0i1j2k3l4m5n6o7p"></div>
+            <p>You make my life beautiful, Purbasha. I have one last thing for you.</p>
+            <button class="btn" onclick="goToPage(5)">Open Your Gift</button>
+        </div>
+    </div>
+
+    <div class="page" id="p5">
+        <div class="card" style="padding: 4rem 2rem;">
+            <h2>For You, Purbasha</h2>
+            <p style="margin-bottom: 2rem;">Click the box to open it...</p>
+            <div class="gift-container" onclick="openLetter()">
+                <div class="gift-lid" id="lid"></div>
+                <div class="gift-box" id="box"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="letter" id="letter">
+        <div class="letter-content" style="max-height: 60vh; overflow-y: auto;">
+            Dearest Purbasha,<br><br>
+            Happy Birthday to the woman who stole my heart. This 10th of February, I wanted to remind you how much you mean to me. <br><br>
+            Seeing your smile in these photos reminds me of how lucky I am. You aren't just my girlfriend; you're my best friend and my peace. <br><br>
+            I hope your day is filled with as much joy as you give me every single day. <br><br>
+            Forever yours,<br>
+            ❤️
+        </div>
+        <button class="btn" style="width: 100%" onclick="closeLetter()">Close with Love</button>
+    </div>
+
+    <script>
+        let curr = 0;
+        const dots = document.querySelectorAll('.dot');
+
+        function goToPage(idx) {
+            gsap.to(`#p${curr}`, { opacity: 0, scale: 0.8, duration: 0.5, onComplete: () => {
+                document.getElementById(`p${curr}`).classList.remove('active');
+                document.getElementById(`p${idx}`).classList.add('active');
+                gsap.fromTo(`#p${idx}`, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.6 });
+                dots[curr].classList.remove('active');
+                dots[idx].classList.add('active');
+                curr = idx;
+                if(idx === 4) confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            }});
+        }
+
+        function openLetter() {
+            gsap.to("#lid", { y: -100, rotation: 15, opacity: 0, duration: 0.8 });
+            gsap.to("#box", { scale: 0, opacity: 0, duration: 0.5, delay: 0.2 });
+            setTimeout(() => {
+                gsap.to("#letter", { scale: 1, opacity: 1, duration: 1, ease: "back.out(1.7)" });
+                confetti({ particleCount: 200, spread: 100, origin: { y: 0.5 } });
+            }, 800);
+        }
+
+        function closeLetter() { gsap.to("#letter", { scale: 0, opacity: 0, duration: 0.5 }); }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.innerHTML = ['❤️','💖','✨','🌸'][Math.floor(Math.random()*4)];
+            h.style.cssText = `position:absolute; left:${Math.random()*100}vw; top:100vh; font-size:${Math.random()*20+15}px; z-index:0;`;
+            document.getElementById('hearts').appendChild(h);
+            gsap.to(h, { y: '-110vh', x: (Math.random()-0.5)*200, duration: Math.random()*4+3, opacity: 0, onComplete: () => h.remove() });
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
